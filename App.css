@@ -1,0 +1,59 @@
+/* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', 'Arial', sans-serif;
+  background-color: #f8f9fa;
+}
+
+/* Table Styles */
+.table {
+  margin-bottom: 0;
+}
+
+.table thead th {
+  background-color: #1a4d2a !important;
+  color: white !important;
+  border: none !important;
+  padding: 12px !important;
+}
+
+.table tbody td {
+  padding: 12px !important;
+  vertical-align: middle !important;
+}
+
+/* Card Styles */
+.card {
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+/* Badge Styles */
+.badge {
+  font-size: 13px !important;
+  padding: 5px 10px !important;
+  border-radius: 20px !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container-fluid {
+    padding: 10px !important;
+  }
+  
+  h1 {
+    font-size: 1.8rem !important;
+  }
+  
+  .card h1 {
+    font-size: 2.5rem !important;
+  }
+}

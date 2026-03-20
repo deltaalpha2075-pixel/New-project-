@@ -1,0 +1,343 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.chairperson-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 20px 50px;
+  font-family: 'Poppins', 'Arial', sans-serif;
+  background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+}
+
+/* Banner with Photo */
+.chairperson-banner-with-photo {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  margin-bottom: 50px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+}
+
+.banner-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.chairperson-banner-with-photo:hover .banner-image {
+  transform: scale(1.05);
+}
+
+.banner-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(26, 77, 42, 0.6) 0%, rgba(0,0,0,0.4) 100%);
+}
+
+/* Chairperson's Message Text */
+.banner-text {
+  position: absolute;
+  bottom: 50px;
+  left: 40px;
+  color: white;
+  font-size: 42px;
+  font-weight: 700;
+  text-align: left;
+  z-index: 2;
+  text-shadow: 4px 4px 15px rgba(0,0,0,0.7);
+  letter-spacing: 2px;
+  max-width: 600px;
+  animation: slideFromLeft 1.2s ease;
+  background: linear-gradient(90deg, rgba(26, 77, 42, 0.7) 0%, transparent 100%);
+  padding: 15px 30px;
+  border-left: 8px solid #ffd700;
+  backdrop-filter: blur(5px);
+  border-radius: 0 50px 50px 0;
+}
+
+@keyframes slideFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Main Content - Flex Layout */
+.chairperson-main-content {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  margin-top: 30px;
+}
+
+/* Left Side - Large Photo (height ठूलो गरेको) */
+.chairperson-photo-large {
+  flex: 0 0 380px;
+  position: sticky;
+  top: 30px;
+}
+
+.photo-frame-large {
+  position: relative;
+  padding: 12px;  /* अलि बढाएको */
+  background: linear-gradient(135deg, #1a4d2a, #ffd700, #1a4d2a);
+  border-radius: 25px;
+  margin-bottom: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  animation: borderGlowLarge 3s infinite;
+}
+
+@keyframes borderGlowLarge {
+  0% { box-shadow: 0 20px 40px rgba(26, 77, 42, 0.3); }
+  50% { box-shadow: 0 25px 50px rgba(255, 215, 0, 0.4); }
+  100% { box-shadow: 0 20px 40px rgba(26, 77, 42, 0.3); }
+}
+
+.chairperson-img-large {
+  width: 100%;
+  height: 550px;  /* पहिले 450px थियो, अब 550px गरेको (ठूलो) */
+  object-fit: cover;
+  border-radius: 20px;
+  display: block;
+  border: 4px solid white;  /* border अलि ठूलो */
+  transition: transform 0.5s ease;
+}
+
+.chairperson-img-large:hover {
+  transform: scale(1.02);
+}
+
+.photo-caption-large {
+  text-align: center;
+  padding: 20px 15px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  border-left: 5px solid #1a4d2a;
+}
+
+.photo-caption-large h2 {
+  color: #1a4d2a;
+  font-size: 28px;
+  margin: 0 0 8px 0;
+  font-weight: 700;
+}
+
+.photo-caption-large .position {
+  color: #2e7d4d;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 5px 0;
+}
+
+.photo-caption-large .hospital-name-bottom {
+  color: #666;
+  font-size: 16px;
+  font-weight: 500;
+  padding-top: 8px;
+  border-top: 1px dashed #e0e0e0;
+}
+
+/* Right Side - Square Message Box */
+.message-square-box {
+  flex: 1;
+  background: white;
+  border-radius: 30px;
+  padding: 35px;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+  border: 2px solid #1a4d2a;
+  position: relative;
+  min-height: 700px;  /* message box पनि अलि ठूलो */
+  display: flex;
+  flex-direction: column;
+}
+
+.message-square-box::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  border: 1px dashed #ffd700;
+  border-radius: 20px;
+  pointer-events: none;
+}
+
+.message-square-box::after {
+  content: '“';
+  position: absolute;
+  top: -20px;
+  left: 30px;
+  font-size: 100px;
+  color: #1a4d2a;
+  opacity: 0.2;
+  font-family: serif;
+}
+
+.message-square-content {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.message-square-content .greeting-square {
+  font-size: 24px;
+  color: #1a4d2a;
+  font-weight: 600;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid #ffd700;
+}
+
+.message-square-content p {
+  color: #444;
+  line-height: 1.7;
+  margin-bottom: 16px;
+  font-size: 15px;
+  text-align: justify;
+}
+
+.message-square-content strong {
+  color: #1a4d2a;
+  font-weight: 600;
+}
+
+/* Signature inside square */
+.signature-square {
+  margin-top: auto;
+  padding-top: 25px;
+  border-top: 2px solid #e0e0e0;
+  text-align: right;
+}
+
+.signature-square .regards-square {
+  font-size: 18px;
+  color: #666;
+  margin-bottom: 8px;
+  font-style: italic;
+}
+
+.signature-square .name-square {
+  font-size: 30px;
+  font-weight: 700;
+  color: #1a4d2a;
+  margin: 3px 0;
+  font-family: 'Brush Script MT', cursive;
+}
+
+.signature-square .title-square {
+  font-size: 16px;
+  color: #666;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .chairperson-main-content {
+    gap: 30px;
+  }
+  
+  .chairperson-photo-large {
+    flex: 0 0 320px;
+  }
+  
+  .chairperson-img-large {
+    height: 800px;  /* responsive मा पनि ठूलो */
+  }
+  
+  .banner-text {
+    font-size: 36px;
+    left: 30px;
+    bottom: 40px;
+    padding: 12px 25px;
+  }
+}
+
+@media (max-width: 768px) {
+  .chairperson-banner-with-photo {
+    height: 300px;
+  }
+  
+  .banner-text {
+    font-size: 30px;
+    left: 25px;
+    bottom: 30px;
+    max-width: 90%;
+    padding: 10px 20px;
+    border-left-width: 6px;
+  }
+  
+  .chairperson-main-content {
+    flex-direction: column;
+  }
+  
+  .chairperson-photo-large {
+    flex: 0 0 auto;
+    max-width: 350px;
+    margin: 0 auto;
+    position: static;
+  }
+  
+  .chairperson-img-large {
+    height: 800px;  /* responsive मा पनि ठूलो */
+  }
+  
+  .message-square-box {
+    padding: 25px;
+    min-height: auto;
+  }
+  
+  .photo-caption-large h2 {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .chairperson-banner-with-photo {
+    height: 250px;
+  }
+  
+  .banner-text {
+    font-size: 24px;
+    left: 20px;
+    bottom: 25px;
+    padding: 8px 15px;
+    border-left-width: 4px;
+  }
+  
+  .chairperson-photo-large {
+    max-width: 280px;
+  }
+  
+  .chairperson-img-large {
+    height: 400px;  /* responsive मा पनि ठूलो */
+  }
+  
+  .message-square-box {
+    padding: 20px;
+  }
+  
+  .message-square-content .greeting-square {
+    font-size: 22px;
+  }
+  
+  .signature-square .name-square {
+    font-size: 26px;
+  }
+}
